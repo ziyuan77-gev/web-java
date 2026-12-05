@@ -1,0 +1,63 @@
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: ziyuan77-web-java
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://${DB_USER:root}:${DB_PASSWORD:password}@${DB_HOST:localhost}:${DB_PORT:27017}/chat}
+      database: chat
+      auto-index-creation: false
+  thymeleaf:
+    cache: ${THYMELEAF_CACHE:true}
+    mode: HTML
+    encoding: UTF-8
+  web:
+    resources:
+      static-locations: classpath:/static/
+      chain:
+        cache: false
+  servlet:
+    multipart:
+      max-file-size: 64MB
+      max-request-size: 64MB
+
+app:
+  # secret used to sign the HTTP session cookie
+  secret-key: ${SECRET_KEY:1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p}
+  # password used by /admin/login
+  admin-password: ${ADMIN_PASSWORD:admin123}
+  # password used by /clean and /api/admin/verify_ban_password
+  clean-password: ${CLEAN_PASSWORD:Passw0rdQq20120301xhdndmm}
+  ban-password: ${BAN_PASSWORD:admin123456789}
+  # directory scanned by /api/admin/logs
+  log-directory: ${LOG_DIRECTORY:logs}
+  # geolocation lookups may be disabled for offline deployments
+  geo-lookup-enabled: ${GEO_LOOKUP_ENABLED:true}
+  # per-IP network tool quota used by /api/test_limit
+  network-test-limit: ${NETWORK_TEST_LIMIT:20}
+  # simple built-in go engine (the Flask version shelled out to gnu-go)
+  go-ai-level: ${GO_AI_LEVEL:10}
+
+logging:
+  level:
+    root: INFO
+    com.ziyuan77.web: ${LOG_LEVEL:DEBUG}
+  file:
+    name: ${LOG_DIRECTORY:logs}/app.log
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 2
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} | %-5level | %logger{0} | %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} | %-5level | %logger{0} | %msg%n"
