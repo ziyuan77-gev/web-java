@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content="资源77主页，包括项目、日常、工具、资源站、博客、五子棋、常用控制台命令及其参数、网站更新、网站源码等，方便快捷。">
+        <title>77资源站，提供各种有用的工具和资源</title>
+        <link rel="stylesheet" href="/static/css/index.css" />
+        <style>
+        .network-info {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .network-info-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .network-info-header:hover {
+            background-color: #f0f0f0;
+        }
+
+        .network-info-content {
+            display: none;
+        }
+
+        .network-info-content.show {
+            display: block;
+        }
+
+        .toggle-icon {
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.rotated {
+            transform: rotate(90deg);
+        }
+
+        .info-item {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 10px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .info-value {
+            margin-left: 10px;
+        }
+
+        /* 时间显示的基础样式 */
+        .time-display {
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            position: relative;
+        }
+
+        /* 样式1：默认简约风格 */
+        .time-style-1 {
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .time-style-1 .time-label { color: #333; }
+        .time-style-1 .time-value { color: #007bff; }
+
+        /* 样式2：深色现代风格 */
+        .time-style-2 {
+            background-color: #2c3e50;
+            color: white;
+        }
+        .time-style-2 .time-label { color: #ecf0f1; }
+        .time-style-2 .time-value { color: #3498db; }
+
+        /* 样式3：渐变风格 */
+        .time-style-3 {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: white;
+        }
+        .time-style-3 .time-label { color: #fff; }
+        .time-style-3 .time-value { color: #ffeb3b; }
+
+        /* 样式4：边框风格 */
+        .time-style-4 {
+            background-color: white;
+            border: 2px solid #e74c3c;
+        }
+        .time-style-4 .time-label { color: #c0392b; }
+        .time-style-4 .time-value { color: #e74c3c; }
+
+        /* 样式5：极简风格 */
+        .time-style-5 {
+            background-color: transparent;
+            border-bottom: 2px solid #34495e;
+        }
+        .time-style-5 .time-label { color: #7f8c8d; }
+        .time-style-5 .time-value { color: #34495e; }
+
+        /* 样式选择器 */
+        .style-selector {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .style-selector select {
+            padding: 2px 5px;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+            background-color: white;
+        }
+
+        .device-info {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .device-info-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .device-info-header:hover {
+            background-color: #f0f0f0;
+        }
+
+        .device-info-content {
+            display: none;
+        }
+
+        .device-info-content.show {
+            display: block;
+        }
+
+        .test-btn {
+            margin-left: 10px;
+            padding: 2px 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+        }
+
+        .test-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        .test-btn:active {
+            background-color: #dee2e6;
+        }
+
+        .test-btn.testing {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="sidebar">
+                <ul>
+                    <li><a href="/projects">项目</a></li>
+                    <li><a href="/daily">日常</a></li>
+                    <li><a href="https://file.ziyuan77.com" target="_blank">资源站</a></li>
+                    <li><a href="https://blog.ziyuan77.com" target="_blank">博客</a></li>
+                    <li><a href="/cmd_commands">常用控制台命令及其参数</a></li>
+                </ul>
+            </div>
+            <div class="content">
+                <h1>ziyuan77的网站</h1>
+                
+                <h3>欢迎来到ziyuan77的网站，这里提供各种有用的工具和资源。</h3>
+                
+                <div class="time-display time-style-1">
+                    <span class="time-label">当前时间 (UTC+8):</span>
+                    <span class="time-value" id="current-time" th:text="${currentTime}"></span>
+                    <div class="style-selector">
+                        <select onchange="changeTimeStyle(this.value)">
+                            <option value="1">简约风格</option>
+                            <option value="2">深色现代</option>
+                            <option value="3">渐变风格</option>
+                            <option value="4">边框风格</option>
+                            <option value="5">极简风格</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="audio-container">
+                    <!-- 音频将通过JavaScript动态加载 -->
+                </div>
+
+                <div class="device-info">
+                    <div class="device-info-header" onclick="toggleDeviceInfo()">
+                        <span class="toggle-icon">▶</span>
+                        <span>设备信息</span>
+                    </div>
+                    <div class="device-info-content">
+                        <div class="info-item">
+                            <span class="info-label">浏览器:</span>
+                            <span class="info-value" id="browser-info">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">浏览器语言:</span>
+                            <span class="info-value" id="browser-language">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">操作系统:</span>
+                            <span class="info-value" id="os-info">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">设备类型:</span>
+                            <span class="info-value" id="device-type">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">屏幕分辨率:</span>
+                            <span class="info-value" id="screen-resolution">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">像素比:</span>
+                            <span class="info-value" id="pixel-ratio">检测中...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="network-info">
+                    <div class="network-info-header" onclick="toggleNetworkInfo()">
+                        <span class="toggle-icon">▶</span>
+                        <span>网络信息</span>
+                    </div>
+                    <div class="network-info-content">
+                        <div class="info-item">
+                            <span class="info-label">您的IP地址:</span>
+                            <span class="info-value" id="visitor-ip" th:text="${visitorIp + ' (来自' + location + ')'}"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">服务器延迟:</span>
+                            <span class="info-value" id="server-latency">等待测试</span>
+                            <button class="test-btn" data-test="latency">测试</button>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">下载速度:</span>
+                            <span class="info-value" id="download-speed">等待测试</span>
+                            <button class="test-btn" data-test="download">测试</button>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">上传速度:</span>
+                            <span class="info-value" id="upload-speed">等待测试</span>
+                            <button class="test-btn" data-test="upload">测试</button>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">DNS解析时间:</span>
+                            <span class="info-value" id="dns-lookup">等待测试</span>
+                            <button class="test-btn" data-test="dns">测试</button>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">网络类型:</span>
+                            <span class="info-value" id="connection-type">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">网络状态:</span>
+                            <span class="info-value" id="connection-status">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">带宽限制:</span>
+                            <span class="info-value" id="bandwidth-limit">检测中...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 添加最近更新和热门工具区域 -->
+
+
+                    <div class="section popular-tools">
+                        <h2>热门工具</h2>
+                        <div class="tool-grid">
+                            <a href="/password" class="tool-item">
+                                <span class="tool-icon">🔑</span>
+                                <span class="tool-name">密码生成器</span>
+                            </a>
+                            <a href="/ping" class="tool-item">
+                                <span class="tool-icon">📟</span>
+                                <span class="tool-name">网络联通性测试</span>
+                            </a>
+                            <a href="/calculator" class="tool-item">
+                                <span class="tool-icon">🧮</span>
+                                <span class="tool-name">计算器</span>
+                            </a>
+                            <a href="/qrcode" class="tool-item">
+                                <span class="tool-icon">📱</span>
+                                <span class="tool-name">二维码生成</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <div class="footer-links">
+                    <a href="/feedback">提供反馈</a>
+                    <span class="divider">|</span>
+                    <a href="/update">网站更新</a>
+                </div>
+            </footer>
+        </div>
+        <script src="/static/js/index.js"></script>
+        <script>
+        function updateTime() {
+            const timeElement = document.getElementById('current-time');
+            const options = {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            
+            setInterval(() => {
+                const now = new Date();
+                timeElement.textContent = now.toLocaleString('zh-CN', options);
+            }, 1000);
+        }
+
+        // 添加节流函数
+        function throttle(func, limit) {
+            let inThrottle;
+            return function(...args) {
+                // 先检查点击行为
+                if (clickMonitor.recordClick()) {
+                    return; // 如果触发了强制关闭，直接返回
+                }
+                
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            }
+        }
+
+        // 修改测试函数，添加节流
+        const throttledLatencyTest = throttle(testLatency, 3000);  // 3秒内只能测试一次
+        const throttledDownloadTest = throttle(testDownloadSpeed, 5000);  // 5秒内只能测试一次
+        const throttledUploadTest = throttle(testUploadSpeed, 5000);  // 5秒内只能测试一次
+        const throttledDNSTest = throttle(testDNS, 3000);  // 3秒内只能测试一次
+
+        // 修改按钮点击事件
+        function updateButtonHandlers() {
+            const buttons = document.querySelectorAll('.test-btn');
+            buttons.forEach(button => {
+                const originalOnClick = button.getAttribute('onclick');
+                if (originalOnClick) {
+                    switch(originalOnClick) {
+                        case 'testLatency()':
+                            button.onclick = () => throttledLatencyTest();
+                            break;
+                        case 'testDownloadSpeed()':
+                            button.onclick = () => throttledDownloadTest();
+                            break;
+                        case 'testUploadSpeed()':
+                            button.onclick = () => throttledUploadTest();
+                            break;
+                        case 'testDNS()':
+                            button.onclick = () => throttledDNSTest();
+                            break;
+                    }
+                }
+            });
+        }
+
+        function testLatency() {
+            const latencyElement = document.getElementById('server-latency');
+            const button = latencyElement.nextElementSibling;
+            
+            button.classList.add('testing');
+            button.disabled = true;
+            latencyElement.textContent = '测试中...';
+            
+            const startTime = performance.now();
+            
+            fetch('/ping', {
+                method: 'GET',
+                cache: 'no-store'
+            })
+            .then(() => {
+                const latency = Math.round(performance.now() - startTime);
+                latencyElement.textContent = latency + ' ms';
+                latencyElement.style.color = latency < 200 ? '#32CD32' : latency < 500 ? '#FFA500' : '#FF4500';
+            })
+            .catch(() => {
+                latencyElement.textContent = '测试失败';
+                latencyElement.style.color = '#FF4500';
+            })
+            .finally(() => {
+                button.classList.remove('testing');
+                button.disabled = false;
+            });
+        }
+
+        function testDownloadSpeed() {
+            const speedElement = document.getElementById('download-speed');
+            const button = speedElement.nextElementSibling;
+            
+            button.classList.add('testing');
+            button.disabled = true;
+            speedElement.textContent = '测试中...';
+            
+            const startTime = performance.now();
+            const testFileSize = 1024 * 1024; // 1MB
+            
+            fetch('/static/test.bin?' + new Date().getTime(), {
+                cache: 'no-store'
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.blob();
+            })
+            .then(blob => {
+                const endTime = performance.now();
+                const duration = (endTime - startTime) / 1000;
+                const speedMbps = ((testFileSize * 8) / (duration * 1024 * 1024)).toFixed(2);
+                
+                speedElement.textContent = `${speedMbps} Mbps`;
+                speedElement.style.color = speedMbps > 5 ? '#32CD32' : speedMbps > 1 ? '#FFA500' : '#FF4500';
+            })
+            .catch(() => {
+                speedElement.textContent = '测试失败';
+                speedElement.style.color = '#FF4500';
+            })
+            .finally(() => {
+                button.classList.remove('testing');
+                button.disabled = false;
+            });
+        }
+
+        function testUploadSpeed() {
+            const speedElement = document.getElementById('upload-speed');
+            const button = speedElement.nextElementSibling;
+            
+            button.classList.add('testing');
+            button.disabled = true;
+            speedElement.textContent = '测试中...';
+            
+            const testData = new Blob([new ArrayBuffer(512 * 1024)]); // 512KB
+            const formData = new FormData();
+            formData.append('speedtest', testData);
+            
+            const startTime = performance.now();
+            
+            fetch('/speedtest', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                const endTime = performance.now();
+                const duration = (endTime - startTime) / 1000;
+                const speedMbps = ((512 * 8) / (duration * 1024)).toFixed(2);
+                
+                speedElement.textContent = `${speedMbps} Mbps`;
+                speedElement.style.color = speedMbps > 5 ? '#32CD32' : speedMbps > 1 ? '#FFA500' : '#FF4500';
+            })
+            .catch(() => {
+                speedElement.textContent = '测试失败';
+                speedElement.style.color = '#FF4500';
+            })
+            .finally(() => {
+                button.classList.remove('testing');
+                button.disabled = false;
+            });
+        }
+
+        function testDNS() {
+            const dnsElement = document.getElementById('dns-lookup');
+            const button = dnsElement.nextElementSibling;
+            
+            button.classList.add('testing');
+            button.disabled = true;
+            dnsElement.textContent = '测试中...';
+            
+            const dnsStart = performance.now();
+            const testDomain = 'www.google.com';
+            
+            fetch(`https://${testDomain}/favicon.ico`, { mode: 'no-cors' })
+                .then(() => {
+                    const dnsTime = performance.now() - dnsStart;
+                    dnsElement.textContent = `${Math.round(dnsTime)} ms`;
+                    dnsElement.style.color = dnsTime < 100 ? '#32CD32' : dnsTime < 300 ? '#FFA500' : '#FF4500';
+                })
+                .catch(() => {
+                    dnsElement.textContent = '测试失败';
+                    dnsElement.style.color = '#FF4500';
+                })
+                .finally(() => {
+                    button.classList.remove('testing');
+                    button.disabled = false;
+                });
+        }
+
+        function checkNetworkStatus() {
+            const statusElement = document.getElementById('connection-status');
+            const bandwidthElement = document.getElementById('bandwidth-limit');
+            const dnsLookupElement = document.getElementById('dns-lookup');
+            const uploadSpeedElement = document.getElementById('upload-speed');
+            const downloadSpeedElement = document.getElementById('download-speed');
+
+            // 检查网络在线状态
+            function updateOnlineStatus() {
+                statusElement.textContent = navigator.onLine ? '在线' : '离线';
+                statusElement.style.color = navigator.onLine ? '#32CD32' : '#FF4500';
+            }
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+            updateOnlineStatus();
+
+            // 检查带宽限制
+            if ('connection' in navigator) {
+                const conn = navigator.connection;
+                if (conn.downlinkMax) {
+                    bandwidthElement.textContent = `${conn.downlinkMax} Mbps`;
+                    } else {
+                    bandwidthElement.textContent = '未知';
+                }
+            }
+
+            // 测量DNS解析时间
+            const dnsStart = performance.now();
+            const testDomain = 'www.google.com';
+            fetch(`https://${testDomain}/favicon.ico`, { mode: 'no-cors' })
+                .then(() => {
+                    const dnsTime = performance.now() - dnsStart;
+                    dnsLookupElement.textContent = `${Math.round(dnsTime)} ms`;
+                })
+                .catch(() => {
+                    dnsLookupElement.textContent = '测试失败';
+                });
+
+            // 定期更新网络状态
+            setInterval(() => {
+                if ('connection' in navigator) {
+                    const conn = navigator.connection;
+                    if (conn.downlink) {
+                        downloadSpeedElement.textContent = `${conn.downlink} Mbps`;
+                    }
+                }
+            }, 10000);
+        }
+
+        function toggleNetworkInfo() {
+            const content = document.querySelector('.network-info-content');
+            const icon = document.querySelector('.network-info-header .toggle-icon');
+            content.classList.toggle('show');
+            icon.classList.toggle('rotated');
+            
+            if (content.classList.contains('show')) {
+                checkNetworkStatus();
+            }
+        }
+
+        function updateSystemInfo() {
+            // 获取浏览器信息
+            const browserInfo = document.getElementById('browser-info');
+            const ua = navigator.userAgent;
+            let browser = 'Unknown';
+            if (ua.includes('Chrome')) browser = 'Chrome';
+            else if (ua.includes('Firefox')) browser = 'Firefox';
+            else if (ua.includes('Safari')) browser = 'Safari';
+            else if (ua.includes('Edge')) browser = 'Edge';
+            else if (ua.includes('MSIE') || ua.includes('Trident/')) browser = 'Internet Explorer';
+            browserInfo.textContent = browser;
+
+            // 获取浏览器语言
+            const browserLanguage = document.getElementById('browser-language');
+            browserLanguage.textContent = navigator.language || navigator.userLanguage || '未知';
+
+            // 获取设备类型和操作系统信息
+            const deviceType = document.getElementById('device-type');
+            const osInfo = document.getElementById('os-info');
+            const uaLower = navigator.userAgent.toLowerCase();
+            
+            // 更准确的设备类型检测
+            if (/ipad|android(?!.*mobile)/i.test(uaLower)) {
+                deviceType.textContent = '平板设备';
+            } else if (/iphone|android|webos|blackberry|iemobile|opera mini/i.test(uaLower)) {
+                deviceType.textContent = '移动设备';
+            } else if (/macintosh|windows|linux/i.test(uaLower)) {
+                deviceType.textContent = '桌面设备';
+            } else {
+                deviceType.textContent = '未知设备';
+            }
+
+            // 更详细的操作系统检测
+            let os = 'Unknown';
+            if (uaLower.includes('harmonyos')) {
+                os = 'HarmonyOS';  // 鸿蒙系统
+            } else if (uaLower.includes('windows')) {
+                if (uaLower.includes('windows nt 10.0')) os = 'Windows 10/11';
+                else if (uaLower.includes('windows nt 6.3')) os = 'Windows 8.1';
+                else if (uaLower.includes('windows nt 6.2')) os = 'Windows 8';
+                else if (uaLower.includes('windows nt 6.1')) os = 'Windows 7';
+                else os = 'Windows';
+            } else if (uaLower.includes('mac')) {
+                if (uaLower.includes('iphone')) os = 'iOS';
+                else if (uaLower.includes('ipad')) os = 'iPadOS';
+                else os = 'macOS';
+            } else if (uaLower.includes('android')) {
+                const match = uaLower.match(/android\s([0-9.]+)/);
+                os = match ? `Android ${match[1]}` : 'Android';
+            } else if (uaLower.includes('linux')) {
+                if (uaLower.includes('ubuntu')) os = 'Ubuntu';
+                else if (uaLower.includes('fedora')) os = 'Fedora';
+                else if (uaLower.includes('debian')) os = 'Debian';
+                else if (uaLower.includes('centos')) os = 'CentOS';
+                else os = 'Linux';
+            } else if (uaLower.includes('cros')) {
+                os = 'Chrome OS';
+            }
+            osInfo.textContent = os;
+
+            // 获取设备像素比
+            const pixelRatio = document.getElementById('pixel-ratio');
+            pixelRatio.textContent = window.devicePixelRatio.toFixed(2);
+
+            // 获取屏幕分辨率
+            const screenResolution = document.getElementById('screen-resolution');
+            screenResolution.textContent = `${window.screen.width} x ${window.screen.height}`;
+
+            // 获取网络连接类型
+            const connectionType = document.getElementById('connection-type');
+            const ip = document.getElementById('visitor-ip').textContent;
+            
+            // 检查是否为本地地址
+            if (ip === '127.0.0.1' || ip === 'localhost' || ip.startsWith('192.168.') || ip.startsWith('10.')) {
+                connectionType.textContent = '本地网络';
+            } else if ('connection' in navigator) {
+                const conn = navigator.connection;
+                let type = '未知';
+                
+                // 优先检查实际的连接类型
+                if (conn.type) {
+                    switch (conn.type) {
+                        case 'wifi':
+                            type = 'WiFi';
+                            break;
+                        case 'cellular':
+                            // 如果是移动网络，再检查具体的网络代
+                            if (conn.effectiveType) {
+                                switch (conn.effectiveType) {
+                                    case 'slow-2g':
+                                        type = '2G弱网';
+                                        break;
+                                    case '2g':
+                                        type = '2G';
+                                        break;
+                                    case '3g':
+                                        type = '3G';
+                                        break;
+                                    case '4g':
+                                        type = '4G/LTE';
+                                        break;
+                                    default:
+                                        type = '移动网络';
+                                }
+                            } else {
+                                type = '移动网络';
+                            }
+                            break;
+                        case 'ethernet':
+                            type = '有线网络';
+                            break;
+                        case 'none':
+                            type = '离线';
+                            break;
+                        default:
+                            // 如果type无法判断，使用effectiveType
+                            if (conn.effectiveType) {
+                                switch (conn.effectiveType) {
+                                    case 'slow-2g':
+                                        type = '低速网络';
+                                        break;
+                                    case '2g':
+                                        type = '2G';
+                                        break;
+                                    case '3g':
+                                        type = '3G';
+                                        break;
+                                    case '4g':
+                                        type = '4G/LTE';
+                                        break;
+                                    default:
+                                        type = '宽带网络';
+                                }
+                            }
+                    }
+                } else if (conn.effectiveType) {
+                    // 如果只有effectiveType可用
+                    switch (conn.effectiveType) {
+                        case 'slow-2g':
+                            type = '低速网络';
+                            break;
+                        case '2g':
+                            type = '2G';
+                            break;
+                        case '3g':
+                            type = '3G';
+                            break;
+                        case '4g':
+                            type = '4G/LTE';
+                            break;
+                        default:
+                            type = '宽带网络';
+                    }
+                }
+                connectionType.textContent = type;
+            } else {
+                connectionType.textContent = '浏览器不支持此功能';
+            }
+        }
+
+        function changeTimeStyle(style) {
+            const timeDisplay = document.querySelector('.time-display');
+            // 移除所有样式类
+            timeDisplay.classList.remove('time-style-1', 'time-style-2', 'time-style-3', 'time-style-4', 'time-style-5');
+            // 添加选中的样式类
+            timeDisplay.classList.add(`time-style-${style}`);
+            
+            // 保存用户选择到 localStorage
+            localStorage.setItem('preferredTimeStyle', style);
+        }
+
+        function toggleDeviceInfo() {
+            const content = document.querySelector('.device-info-content');
+            const icon = document.querySelector('.device-info-header .toggle-icon');
+            content.classList.toggle('show');
+            icon.classList.toggle('rotated');
+        }
+
+        // 添加异步加载音频的函数
+        function loadAudioFiles() {
+            const audioContainer = document.getElementById('audio-container');
+            const audioFiles = [
+                { src: '/static/audio/index.mp3', type: 'audio/mpeg' },
+                { src: '/static/audio/1.flac', type: 'audio/flac' }
+            ];
+
+            audioFiles.forEach(file => {
+                // 创建audio元素
+                const audio = document.createElement('audio');
+                audio.controls = true;
+                
+                // 创建source元素
+                const source = document.createElement('source');
+                source.src = file.src;
+                source.type = file.type;
+                
+                // 添加错误提示文本
+                audio.appendChild(source);
+                audio.appendChild(document.createTextNode('您的浏览器不支持音频元素。'));
+                
+                // 将audio元素添加到容器中
+                audioContainer.appendChild(audio);
+                
+                // 添加加载错误处理
+                audio.onerror = () => {
+                    console.error(`Error loading audio file: ${file.src}`);
+                };
+            });
+        }
+
+        // 修改点击监控对象
+        const clickMonitor = {
+            clicks: 0,
+            lastClickTime: 0,
+            warningShown: false,
+            monitorPeriod: 30000, // 30秒监测期
+            banPeriod: 480000,    // 480秒(8分钟)封禁期
+            
+            // 记录点击
+            recordClick() {
+                const now = Date.now();
+                
+                // 如果距离上次点击超过监测期，重置计数
+                if (now - this.lastClickTime > this.monitorPeriod) {
+                    this.clicks = 1;
+                    this.warningShown = false;
+                } else {
+                    this.clicks++;
+                }
+                
+                this.lastClickTime = now;
+                
+                // 检查点击频率
+                if (this.clicks >= 10 && !this.warningShown) {
+                    // 显示警告
+                    alert(`请不要频繁点击！继续点击将封禁页面${this.banPeriod/1000}秒。`);
+                    this.warningShown = true;
+                } else if (this.clicks >= 15) {
+                    // 强制关闭页面
+                    this.banPage();
+                    return true;
+                }
+                return false;
+            },
+
+            // 封禁页面
+            banPage() {
+                const banTime = Date.now();
+                // 使用多个存储方式来防止绕过
+                localStorage.setItem('pageClosed', banTime.toString());
+                sessionStorage.setItem('pageClosed', banTime.toString());
+                document.cookie = `pageClosed=${banTime};path=/;max-age=${this.banPeriod/1000}`;
+                
+                this.showBanPage(this.banPeriod/1000);
+            },
+
+            // 显示封禁页面
+            showBanPage(remainingSeconds) {
+                document.body.innerHTML = `
+                    <div style="text-align: center; padding: 50px;">
+                        <h1>页面已被强制关闭</h1>
+                        <p>由于检测到异常频繁的点击行为，页面已被封禁。</p>
+                        <p>请等待 ${Math.ceil(remainingSeconds)} 秒后刷新页面。</p>
+                        <p>注意：使用隐私模式或清除浏览器数据不会重置封禁时间。</p>
+                        <p id="countdown">${Math.ceil(remainingSeconds)}</p>
+                        
+                        <!-- 添加管理员恢复区域 -->
+                        <div style="margin-top: 30px; padding: 20px; border-top: 1px solid #ddd;">
+                            <h3>管理员恢复</h3>
+                            <input type="password" id="adminPassword" placeholder="请输入管理员密码" 
+                                style="padding: 5px; margin-right: 10px;">
+                            <button onclick="clickMonitor.adminRecover()" 
+                                style="padding: 5px 15px; cursor: pointer;">
+                                解除封禁
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                const countdownElement = document.getElementById('countdown');
+                const timer = setInterval(() => {
+                    remainingSeconds--;
+                    countdownElement.textContent = Math.ceil(remainingSeconds);
+                    if (remainingSeconds <= 0) {
+                        clearInterval(timer);
+                        this.clearBan();
+                        location.reload();
+                    }
+                }, 1000);
+            },
+
+            // 清除封禁状态
+            clearBan() {
+                localStorage.removeItem('pageClosed');
+                sessionStorage.removeItem('pageClosed');
+                document.cookie = 'pageClosed=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+            },
+
+            // 检查是否在封禁状态
+            checkBanStatus() {
+                const now = Date.now();
+                const sources = [
+                    localStorage.getItem('pageClosed'),
+                    sessionStorage.getItem('pageClosed'),
+                    this.getCookie('pageClosed')
+                ];
+
+                // 使用所有存储源中的最新封禁时间
+                const banTime = Math.max(...sources.map(time => parseInt(time) || 0));
+                
+                if (banTime && now - banTime < this.banPeriod) {
+                    const remaining = this.banPeriod - (now - banTime);
+                    this.showBanPage(remaining/1000);
+                    return true;
+                }
+                return false;
+            },
+
+            // 获取cookie值
+            getCookie(name) {
+                const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+                return match ? match[2] : null;
+            },
+
+            // 添加管理员恢复功能
+            adminRecover() {
+                const password = document.getElementById('adminPassword').value;
+                
+                // 发送到服务器验证
+                fetch('/api/admin/verify_ban_password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ password: password })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        this.clearBan();
+                        alert('封禁已解除，页面将重新加载。');
+                        location.reload();
+                    } else {
+                        alert('管理员密码错误！');
+                    }
+                })
+                .catch(error => {
+                    alert('验证失败，请稍后重试。');
+                });
+            }
+        };
+
+        // 修改页面加载时的检查
+        document.addEventListener('DOMContentLoaded', () => {
+            // 首先检查封禁状态
+            if (clickMonitor.checkBanStatus()) {
+                return;
+            }
+            
+            // 如果没有被封禁，继续正常初始化
+            const savedStyle = localStorage.getItem('preferredTimeStyle');
+            if (savedStyle) {
+                changeTimeStyle(savedStyle);
+                document.querySelector('.style-selector select').value = savedStyle;
+            }
+            updateTime();
+            updateSystemInfo();
+            loadAudioFiles();
+            
+            // 设置测试按钮的事件处理器
+            document.querySelectorAll('.test-btn').forEach(button => {
+                const testType = button.dataset.test;
+                switch(testType) {
+                    case 'latency':
+                        button.onclick = () => throttledLatencyTest();
+                        break;
+                    case 'download':
+                        button.onclick = () => throttledDownloadTest();
+                        break;
+                    case 'upload':
+                        button.onclick = () => throttledUploadTest();
+                        break;
+                    case 'dns':
+                        button.onclick = () => throttledDNSTest();
+                        break;
+                }
+            });
+        });
+        </script>
+    </body>
+</html>

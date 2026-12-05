@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户管理</title>
+    <link rel="stylesheet" href="/static/css/admin/logs.css">
+    <style>
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        .user-table th,
+        .user-table td {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 10px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .user-table th {
+            background: #f5f7fa;
+            font-weight: 600;
+        }
+        .user-table tr:hover {
+            background: #fafbfc;
+        }
+        .friends {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="header">
+            <h1>用户管理</h1>
+            <div class="actions">
+                <input type="text" id="search" placeholder="搜索用户名...">
+                <button id="refresh">刷新</button>
+            </div>
+        </div>
+        <div class="log-container">
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>用户名</th>
+                        <th>好友</th>
+                        <th>好友数</th>
+                        <th>注册时间</th>
+                    </tr>
+                </thead>
+                <tbody id="user-list"></tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        let users = [];
+
+        function formatDate(value) {
+            if (!value) return '-';
+            if (typeof value === 'object' && value.$date) {
+                return new Date(value.$date).toLocaleString();
+            }
+            const parsed = new Date(value);
+            return isNaN(parsed.getTime()) ? '-' : parsed.toLocaleString();
+        }
+
+        function render() {
+            const keyword = document.getElementById('search').value.trim().toLowerCase();
+            const tbody = document.getElementById('user-list');
+            tbody.innerHTML = '';
+            users
+                .filter(user => !keyword || user.username.toLowerCase().includes(keyword))
+                .forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.username}</td>
+                        <td class="friends">${(user.friends || []).join('、') || '-'}</td>
+                        <td>${(user.friends || []).length}</td>
+                        <td>${formatDate(user.created_at)}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users');
+                const data = await response.json();
+                users = data.users || [];
+                render();
+            } catch (error) {
+                console.error('获取用户列表失败:', error);
+            }
+        }
+
+        document.getElementById('refresh').addEventListener('click', loadUsers);
+        document.getElementById('search').addEventListener('input', render);
+        document.addEventListener('DOMContentLoaded', loadUsers);
+    </script>
+</body>
+</html>

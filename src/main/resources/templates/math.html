@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="资源77提供在线数学题目生成器，支持随机数学题目快速生成，方便快捷。">
+    <title>在线数学题目生成器 - 随机数学题目快速生成</title>
+    <link rel="stylesheet" href="/static/css/math.css" />
+</head>
+<body>
+    <h1>数学题目生成器</h1>
+    <a href="/tools"><img src="/static/images/back.png" alt="logo" /></a>
+    <a href="/"><img src="/static/images/home.png" alt="logo" /></a>
+    <div class="form-group">
+        <label for="numQuestions">题目数量:</label>
+        <input type="number" id="numQuestions" min="1" value="10">
+    </div>
+    <div class="form-group">
+        <label for="range">数值范围 (1 到 n):</label>
+        <input type="number" id="range" min="1" value="10">
+    </div>
+    <div class="form-group">
+        <label for="operations">选择运算:</label>
+        <select id="operations" multiple>
+            <option value="+">加法</option>
+            <option value="-">减法</option>
+            <option value="*">乘法</option>
+            <option value="/">除法</option>
+            <option value="mix">混合长式</option>
+            <option value="equation">一元一次方程</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="includeFractions">包含分数/小数:</label>
+        <input type="checkbox" id="includeFractions">
+    </div>
+    <button onclick="generateQuestions()">生成题目并下载</button>
+
+    <script src="/static/js/math.js"></script>
+</body>
+</html>

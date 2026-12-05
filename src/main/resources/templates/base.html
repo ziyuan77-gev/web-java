@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<!--
+    Layout fragment kept for pages that want the shared <head> assets.
+
+    The Flask version used a Jinja2 base template, but none of the shipped pages
+    extended it (every page is a complete HTML document).  It is preserved as a
+    Thymeleaf fragment so new pages can reuse it:
+
+        <head th:replace="~{base :: head('标题')}"></head>
+-->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">title</title>
+    <link rel="stylesheet" href="/static/css/common.css">
+</head>
+<body>
+<div th:fragment="scripts">
+    <script src="/static/js/common.js"></script>
+</div>
+</body>
+</html>
