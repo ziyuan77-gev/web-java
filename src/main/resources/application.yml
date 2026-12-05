@@ -52,6 +52,9 @@ logging:
   level:
     root: INFO
     com.ziyuan77.web: ${LOG_LEVEL:DEBUG}
+    # the driver logs its whole settings block on every connection at INFO
+    org.mongodb.driver: WARN
+    com.mongodb: WARN
   file:
     name: ${LOG_DIRECTORY:logs}/app.log
   logback:

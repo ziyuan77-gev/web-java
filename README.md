@@ -57,6 +57,41 @@ java -jar target/web-java.jar
 
 打开 <http://localhost:8080>。
 
+### 单文件 jar
+
+`./mvnw package` 只会产出一个**自包含的可执行 jar**，不需要额外安装 Tomcat，也不需要
+外部目录里的模板/静态资源：
+
+```
+target/web-java.jar    ≈ 67 MB
+├── BOOT-INF/classes/      应用 class + templates/ (93 个页面) + static/ (css/js/图片/音频)
+├── BOOT-INF/lib/          45 个依赖 jar（Spring Boot、Mongo 驱动、dnsjava…）
+└── META-INF/MANIFEST.MF   Main-Class: JarLauncher / Start-Class: WebJavaApplication
+```
+
+直接把该文件拷到任意目录即可运行（已在空目录单独验证：页面、静态资源、音频、WebSocket
+全部正常）：
+
+```bash
+java -jar web-java.jar                       # 默认 8080
+java -jar web-java.jar --server.port=8099    # 换端口
+
+# 连接已有的 MongoDB / 修改密码
+MONGO_URI=mongodb://root:password@db:27017/chat \
+ADMIN_PASSWORD=changeit \
+java -jar web-java.jar
+
+# 日志默认写到 ./logs/app.log（可用 LOG_DIRECTORY 指定，管理后台 /admin/logs 读取同一目录）
+LOG_DIRECTORY=/var/log/ziyuan77 java -jar web-java.jar
+```
+
+说明：
+
+* 运行环境只要 **JRE 21+**（`java -version` 检查）；
+* jar 里的 35 MB 是小站的音频资源，因此体积偏大；如不需要可删除
+  `src/main/resources/static/audio/` 后重新打包（页面只是用 `<audio>` 播放，缺失时静默失败）；
+* Docker 镜像同样基于这个 jar（`Dockerfile` 多阶段构建 → `eclipse-temurin:21-jre`）。
+
 管理员入口：<http://localhost:8080/admin/login>，默认密码 `admin123`
 （可用 `ADMIN_PASSWORD` 覆盖）。
 

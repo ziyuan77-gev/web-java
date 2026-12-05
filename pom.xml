@@ -64,9 +64,25 @@
     <build>
         <finalName>web-java</finalName>
         <plugins>
+            <!-- builds target/web-java.jar: one self contained executable jar
+                 (application classes + templates + static assets + all jars) -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.ziyuan77.web.WebJavaApplication</mainClass>
+                    <layers>
+                        <enabled>true</enabled>
+                    </layers>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
