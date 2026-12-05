@@ -29,6 +29,7 @@ public class JsonErrorController implements ErrorController {
         String message = switch (code) {
             case 404 -> "Page not found";
             case 403 -> "Forbidden";
+            case 405 -> "Method not allowed";
             default -> "Internal server error";
         };
         if (code == 404) {

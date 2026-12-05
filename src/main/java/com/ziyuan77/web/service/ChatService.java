@@ -37,9 +37,13 @@ public class ChatService {
     // public message board
     // ------------------------------------------------------------------
 
-    /** {@code GET /get_messages} - ascending by timestamp. */
+    /**
+     * {@code GET /get_messages} - ascending by timestamp, without the internal
+     * {@code _id} (the Flask view projected it away as well).
+     */
     public List<Document> messages() {
         List<Document> documents = mongo.getCollection("messages").find()
+                .projection(new Document("_id", 0))
                 .sort(Sorts.descending("timestamp"))
                 .into(new ArrayList<>());
         java.util.Collections.reverse(documents);
